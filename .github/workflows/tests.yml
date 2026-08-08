@@ -32,6 +32,12 @@ jobs:
         run: |
           playwright install --with-deps chromium
 
+      - name: Check website
+        env:
+          BASE_URL: ${{ secrets.BASE_URL }}
+        run: |
+          curl -I "$BASE_URL"
+
       - name: Run tests
         env:
           BASE_URL: ${{ secrets.BASE_URL }}
