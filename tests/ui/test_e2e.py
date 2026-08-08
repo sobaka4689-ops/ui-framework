@@ -3,7 +3,7 @@ from pages.product_page import ProductPage
 from pages.cart_page import CartPage
 from pages.login_page import LoginPage
 from pages.checkout_page import CheckoutPage
-import pytest
+
 
 def test_guest_can_add_product_to_cart(page):
     home = HomePage(page)
@@ -28,7 +28,7 @@ def test_guest_can_add_product_to_cart(page):
     assert cart_products[0]["name"] == "Hammer"
     assert cart_products[0]["quantity"] == 1
 
-@pytest.mark.flaky
+
 def test_guest_cannot_checkout(page):
     home = HomePage(page)
     product = ProductPage(page)

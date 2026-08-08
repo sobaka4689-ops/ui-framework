@@ -2,7 +2,7 @@ from pages.home_page import HomePage
 from pages.product_page import ProductPage
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
-import pytest
+
 
 def prepare_checkout(logged_user):
     home = HomePage(logged_user)
@@ -20,7 +20,7 @@ def prepare_checkout(logged_user):
 
     return checkout
 
-@pytest.mark.flaky
+
 def test_billing_address(logged_user):
     checkout = prepare_checkout(logged_user)
 
@@ -37,7 +37,7 @@ def test_billing_address(logged_user):
 
     assert checkout.is_building_adress_successful()
 
-@pytest.mark.flaky
+
 def test_bank_transfer(logged_user):
     checkout = prepare_checkout(logged_user)
 
@@ -66,7 +66,7 @@ def test_bank_transfer(logged_user):
 
     assert checkout.is_order_successful()
 
-@pytest.mark.flaky
+
 def test_credit_card(logged_user):
     checkout = prepare_checkout(logged_user)
 
@@ -118,7 +118,7 @@ def test_cash_on_delivery(logged_user):
 
     assert checkout.is_order_successful()
 
-@pytest.mark.flaky
+
 def test_buy_now_pay_later(logged_user):
     checkout = prepare_checkout(logged_user)
 
@@ -143,7 +143,7 @@ def test_buy_now_pay_later(logged_user):
 
     assert checkout.is_order_successful()
 
-@pytest.mark.flaky
+
 def test_gift_card(logged_user):
     checkout = prepare_checkout(logged_user)
 

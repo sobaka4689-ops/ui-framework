@@ -74,7 +74,7 @@ def test_increase_quantity(logged_user):
 
     assert product.get_quantity() == 2
 
-@pytest.mark.flaky
+
 def test_decrease_quantity(logged_user):
     home = HomePage(logged_user)
     product = ProductPage(logged_user)
