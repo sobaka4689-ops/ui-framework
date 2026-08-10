@@ -9,7 +9,6 @@ from pages.cart_page import CartPage
 def test_product_can_be_added_to_cart_via_ui(page):
     products_api = ProductsApi()
 
-
     response = products_api.get_products()
 
     assert response.status_code == 200

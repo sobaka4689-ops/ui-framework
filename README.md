@@ -1,323 +1,117 @@
-# Practice Software Testing — Test Automation Framework
+## HTML Test Reports
 
-Test automation framework for testing the Practice Software Testing demo application.
+The framework uses `pytest-html` to generate standalone HTML test reports.
 
-The project is built with **Python, Pytest, Playwright and Requests** and follows the **Page Object Model (POM)** approach for UI automation.
-
-The framework includes **UI tests, API tests, UI/API integration tests and end-to-end scenarios**.
-
-## Tech Stack
-
-- Python 3.12+
-- Pytest
-- Playwright
-- pytest-playwright
-- Requests
-- Allure
-- Faker
-- python-dotenv
-- GitHub Actions
-
-## Project Structure
-
-```text
-ui_framework/
-│
-├── api/
-│   ├── auth_api.py
-│   ├── cart_api.py
-│   ├── products_api.py
-│   └── users_api.py
-│
-├── config/
-│   ├── settings.py
-│   └── urls.py
-│
-├── fixtures/
-│   └── data.py
-│
-├── locators/
-│   ├── cart_locators.py
-│   ├── home_locators.py
-│   ├── login_locators.py
-│   └── product_locators.py
-│
-├── pages/
-│   ├── cart_page.py
-│   ├── checkout_page.py
-│   ├── home_page.py
-│   ├── login_page.py
-│   └── product_page.py
-│
-├── tests/
-│   ├── api/
-│   │   ├── test_auth_api.py
-│   │   ├── test_cart_api.py
-│   │   ├── test_products_api.py
-│   │   └── test_users_api.py
-│   │
-│   ├── integration/
-│   │   ├── test_api_ui_cart.py
-│   │   ├── test_api_ui_login.py
-│   │   └── test_api_ui_products.py
-│   │
-│   └── ui/
-│       ├── test_cart.py
-│       ├── test_checkout.py
-│       ├── test_e2e.py
-│       ├── test_home.py
-│       ├── test_login.py
-│       └── test_products.py
-│
-├── utils/
-│   ├── helpers.py
-│   ├── logger.py
-│   ├── random_data.py
-│   └── waits.py
-│
-├── conftest.py
-├── pytest.ini
-├── requirements.txt
-└── .github/
-    └── workflows/
-        └── tests.yml
-```
-
-## Test Coverage
-
-The framework covers multiple testing layers:
-
-- UI testing
-- API testing
-- UI/API integration testing
-- End-to-end testing
-
-### API Testing
-
-API tests cover:
-
-- Authentication
-- Product retrieval
-- Product creation
-- Product update
-- Product deletion
-- Cart creation
-- Cart retrieval
-- Cart quantity updates
-- Cart deletion
-- Authorization and forbidden requests
-
-### UI Testing
-
-#### Authentication
-
-- Successful login
-- Invalid credentials
-- Required email/password validation
-- Logout
-
-#### Home Page
-
-- Product search
-- Search with no results
-- Product listing
-- Product categories
-- Product count
-
-#### Product Page
-
-- Product name
-- Product price
-- Product description
-- Add product to cart
-- Out-of-stock products
-- Increase product quantity
-- Decrease product quantity
-
-#### Cart
-
-- Added product verification
-- Cart total calculation
-- Product removal
-- Removing all products
-- Changing product quantity
-- Checkout navigation
-
-#### Checkout
-
-- Billing address
-- Bank Transfer
-- Credit Card
-- Cash on Delivery
-- Buy Now Pay Later
-- Gift Card
-- Successful order completion
-
-### UI/API Integration Testing
-
-Integration tests verify that UI actions correctly affect backend API data.
-
-Examples:
-
-- Adding a product to the cart through UI and verifying it through API
-- Changing cart quantity through UI and validating the API response
-- Removing a product through UI and verifying its absence from the API cart
-- Comparing product data returned by API with product data displayed in UI
-- Updating a product through API and verifying the updated data in UI
-- Verifying that API authentication credentials work in the UI
-
-### End-to-End Scenarios
-
-- Guest user adding a product to a cart
-- Guest checkout restriction
-- Complete purchase flow
-- Search → Product → Cart → Checkout flow
-
-## Page Object Model
-
-The framework uses the **Page Object Model (POM)** to separate page interaction logic from test scenarios.
-
-Page objects contain locators and reusable UI actions, while test files contain test scenarios and assertions.
-
-### Example
-
-```python
-home = HomePage(page)
-product = ProductPage(page)
-
-home.open()
-home.open_product("Hammer")
-product.add_to_cart()
-```
-
-This keeps test cases readable and makes UI interaction logic easier to maintain.
-
-## API Layer
-
-API interactions are separated into dedicated API classes.
-
-### Example
-
-```python
-products_api = ProductsApi()
-
-response = products_api.get_products()
-
-assert response.status_code == 200
-```
-
-This allows API functionality to be reused across API and integration tests.
-
-## Running Tests Locally
-
-### Install dependencies
+### Generate HTML report
 
 ```bash
-pip install -r requirements.txt
+pytest --html=reports/report.html --self-contained-html
 ```
 
-### Install Playwright Chromium
+The generated report contains:
+
+- Test results
+- Passed/failed tests
+- Execution duration
+- Failure details
+- Environment information
+- Pytest metadata
+
+The report is generated locally and can be opened directly in a browser.
+
+### Generate report for a specific test layer
+
+API:
 
 ```bash
-playwright install chromium
+pytest tests/api --html=reports/api-report.html --self-contained-html
 ```
 
-### Run the complete test suite
+UI:
 
 ```bash
-pytest
+pytest tests/ui --html=reports/ui-report.html --self-contained-html
 ```
 
-### Run API tests
+Integration:
 
 ```bash
-pytest tests/api
+pytest tests/integration --html=reports/integration-report.html --self-contained-html
 ```
 
-### Run UI tests
+---
+
+## Test Cases
+
+### Authentication
+
+| ID      | Test Case                      | Expected Result                 |
+| ------- | ------------------------------ | ------------------------------- |
+| AUTH-01 | Login with valid credentials   | User is successfully logged in  |
+| AUTH-02 | Login with invalid credentials | Login is rejected               |
+| AUTH-03 | Login with empty email         | Validation message is displayed |
+| AUTH-04 | Login with empty password      | Validation message is displayed |
+| AUTH-05 | Logout                         | User is logged out successfully |
+
+### Products
+
+| ID      | Test Case                      | Expected Result                          |
+| ------- | ------------------------------ | ---------------------------------------- |
+| PROD-01 | Retrieve products through API  | API returns product list with HTTP 200   |
+| PROD-02 | Retrieve product by ID         | Correct product is returned              |
+| PROD-03 | Create product through API     | Product is created successfully          |
+| PROD-04 | Update product through API     | Product data is updated successfully     |
+| PROD-05 | Delete product through API     | Product is deleted successfully          |
+| PROD-06 | Search for an existing product | Matching product is displayed            |
+| PROD-07 | Open product details           | Correct product information is displayed |
+| PROD-08 | Add product to cart            | Product appears in the cart              |
+
+### Cart
+
+| ID      | Test Case                 | Expected Result                    |
+| ------- | ------------------------- | ---------------------------------- |
+| CART-01 | Add product to cart       | Product is added successfully      |
+| CART-02 | Retrieve cart through API | Cart data is returned successfully |
+| CART-03 | Change product quantity   | Quantity is updated in UI and API  |
+| CART-04 | Calculate cart total      | Total matches expected value       |
+| CART-05 | Remove product from cart  | Product is removed from UI and API |
+| CART-06 | Remove all products       | Cart becomes empty                 |
+| CART-07 | Proceed to checkout       | Checkout flow is opened            |
+
+### Checkout
+
+| ID       | Test Case                                | Expected Result                 |
+| -------- | ---------------------------------------- | ------------------------------- |
+| CHECK-01 | Submit billing address                   | Billing address is accepted     |
+| CHECK-02 | Complete checkout with Bank Transfer     | Order is successfully completed |
+| CHECK-03 | Complete checkout with Credit Card       | Order is successfully completed |
+| CHECK-04 | Complete checkout with Cash on Delivery  | Order is successfully completed |
+| CHECK-05 | Complete checkout with Buy Now Pay Later | Order is successfully completed |
+| CHECK-06 | Complete checkout with Gift Card         | Order is successfully completed |
+
+### UI/API Integration
+
+| ID     | Test Case                                      | Expected Result                    |
+| ------ | ---------------------------------------------- | ---------------------------------- |
+| INT-01 | Compare API product data with UI               | UI data matches API response       |
+| INT-02 | Update product through API and verify UI       | Updated product is displayed in UI |
+| INT-03 | Create product through API and verify UI       | Created product is displayed in UI |
+| INT-04 | Add product through UI and verify API cart     | Product exists in API cart         |
+| INT-05 | Change cart quantity through UI and verify API | API contains updated quantity      |
+| INT-06 | Remove product through UI and verify API       | Product is absent from API cart    |
+
+---
+
+## Test Stability
+
+The project targets a public demo application. Some tests may occasionally fail because of application-side instability, asynchronous operations or temporary backend issues.
+
+Flaky behavior is not hidden with mechanisms such as:
 
 ```bash
-pytest tests/ui
+pytest || true
 ```
 
-### Run integration tests
+Failed tests remain visible in local and CI test reports.
 
-```bash
-pytest tests/integration
-```
-
-### Run a specific test file
-
-```bash
-pytest tests/ui/test_checkout.py
-```
-
-### Run a specific test
-
-```bash
-pytest tests/ui/test_checkout.py::test_credit_card
-```
-
-## Test Data and Environment
-
-Environment-specific configuration is loaded through `python-dotenv`.
-
-Create a local `.env` file:
-
-```text
-BASE_URL=https://practicesoftwaretesting.com
-API_BASE_URL=https://api.practicesoftwaretesting.com
-EMAIL=customer@practicesoftwaretesting.com
-PASSWORD=welcome01
-```
-
-The `.env` file is excluded from Git using `.gitignore`.
-
-## Allure Reports
-
-The project uses `allure-pytest` for test reporting.
-
-### Generate Allure results
-
-```bash
-pytest --alluredir=reports/allure-results
-```
-
-### Generate and open the report
-
-```bash
-allure serve reports/allure-results
-```
-
-## CI/CD
-
-GitHub Actions is configured in:
-
-```text
-.github/workflows/tests.yml
-```
-
-The workflow prepares the Python and Playwright environment and runs automated tests on pushes and pull requests.
-
-The target application is a public demo application, so some UI scenarios can be affected by application-side instability or timing issues, particularly in CI environments.
-
-## Future Improvements
-
-Planned improvements:
-
-- API-based test data preparation
-- Expanded API and integration coverage
-- Improved Allure reporting
-- Additional CI/CD checks
-- Test execution markers for separating API, UI and integration suites
-- Improved handling and isolation of unstable third-party/demo application behavior
-
-## Author
-
-**Dmytro Kavun**
-
-QA Automation / Python / Playwright / Pytest
-
-```
-
-```
+The framework uses explicit Playwright waits and assertions where appropriate to reduce timing-related failures while keeping real test failures visible.
